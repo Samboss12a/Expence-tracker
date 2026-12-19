@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "currency": "PKR",
+  "categories": [
+    "Food",
+    "Transport",
+    "Housing",
+    "Utilities",
+    "Shopping",
+    "Health",
+    "Salary",
+    "Business",
+    "Other",
+    "education"
+  ],
+  "transactions": [
+    {
+      "id": "adef9081-601e-4a58-a82a-09d0efc3e8e1",
+      "type": "income",
+      "amount": 3000000,
+      "category": "Salary",
+      "date": "2026-12-05",
+      "description": ""
+    },
+    {
+      "id": "9dca1133-0c34-4d12-9a0e-308affa93494",
+      "type": "expense",
+      "amount": 1000000,
+      "category": "Transport",
+      "date": "2026-12-05",
+      "description": ""
+    }
+  ],
+  "budgets": {
+    "2026-12": 3000000
+  }
+}

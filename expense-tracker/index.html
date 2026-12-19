@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div>
+          <span class="eyebrow">YOUR MONEY, MADE CLEAR</span>
+          <h1>Smart Expense Tracker</h1>
+          <p>Make room for what matters.</p>
+        </div>
+        <div class="header-actions">
+          <button id="export" class="secondary">Export backup</button
+          ><label class="button secondary"
+            >Import backup<input
+              id="import"
+              type="file"
+              accept="application/json"
+              hidden
+          /></label>
+        </div>
+      </header>
+      <main>
+        <section class="toolbar">
+          <div>
+            <h2>Monthly overview</h2>
+            <p>Your finances at a glance</p>
+          </div>
+          <div class="controls">
+            <label>Month <input id="month" type="month" /></label
+            ><label
+              >Currency
+              <select id="currency">
+                <option>USD</option>
+                <option>PKR</option>
+                <option>EUR</option>
+                <option>GBP</option>
+              </select></label
+            >
+          </div>
+        </section>
+        <section class="cards">
+          <article>
+            <span>INCOME</span><strong id="income">—</strong
+            ><small>Money received</small>
+          </article>
+          <article>
+            <span>EXPENSES</span><strong id="expenses">—</strong
+            ><small>Money spent</small>
+          </article>
+          <article>
+            <span>BALANCE</span><strong id="balance">—</strong
+            ><small>Income minus expenses</small>
+          </article>
+          <article>
+            <span>MONTHLY BUDGET</span><strong id="budget-display">—</strong
+            ><small id="budget-status">Set a budget to get started</small>
+            <div class="progress"><div id="progress"></div></div>
+          </article>
+        </section>
+        <div class="layout">
+          <div class="primary">
+            <section class="panel">
+              <h2>AI spending assistant</h2>
+              <p>
+                Ask for ideas to reduce spending. Sending a message shares the
+                selected month's income, expense and category totals, budget,
+                currency, and this conversation with SenseNova. Transaction
+                descriptions are not included.
+              </p>
+              <div id="chat-messages" class="chat-messages" aria-live="polite">
+                <div class="chat-message assistant">
+                  Hello! Ask me where you could save money this month.
+                </div>
+              </div>
+              <form id="chat-form">
+                <label for="chat-input">Your message</label
+                ><textarea
+                  id="chat-input"
+                  maxlength="3000"
+                  rows="2"
+                  placeholder="Where can I reduce my spending?"
+                  required
+                ></textarea>
+                <div class="chat-actions">
+                  <button type="submit" id="chat-send">Ask assistant</button
+                  ><button type="button" id="chat-clear" class="secondary">
+                    Clear conversation
+                  </button>
+                </div>
+              </form>
+              <p class="chat-note">
+                AI suggestions can be mistaken. Consider your own needs before
+                making changes.
+              </p>
+            </section>
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>Transactions</h2>
+                  <p>Keep track of every movement</p>
+                </div>
+              </div>
+              <div class="filters">
+                <label
+                  >Type
+                  <select id="filter-type">
+                    <option value="all">All types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select></label
+                ><label
+                  >Category
+                  <select id="filter-category">
+                    <option value="all">All categories</option>
+                  </select></label
+                >
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DETAILS</th>
+                      <th>DATE</th>
+                      <th>CATEGORY</th>
+                      <th>AMOUNT</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactions"></tbody>
+                </table>
+              </div>
+              <p id="empty" class="empty">
+                No transactions yet for this month. Add your first one to get
+                started.
+              </p>
+            </section>
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>Income vs expenses</h2>
+                  <p>Compare your monthly income and spending</p>
+                </div>
+              </div>
+              <div
+                id="comparison"
+                class="comparison"
+                role="img"
+                aria-label="Monthly income and expense comparison"
+              ></div>
+            </section>
+            <section class="panel">
+              <h2>Six-month spending trend</h2>
+              <p>Expenses through the selected month</p>
+              <div
+                id="trend"
+                class="trend"
+                aria-label="Monthly spending over six months"
+              ></div>
+            </section>
+            <section class="panel">
+              <h2>Budget vs spending</h2>
+              <p>Compare this month's target and actual expenses</p>
+              <div id="budget-chart" class="chart"></div>
+            </section>
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>Spending by category</h2>
+                  <p>Where your money goes this month</p>
+                </div>
+              </div>
+              <div id="chart" class="chart"></div>
+            </section>
+          </div>
+          <aside>
+            <section class="panel">
+              <h2 id="form-title">Add transaction</h2>
+              <p>Record an income or expense</p>
+              <form id="transaction-form">
+                <label
+                  >Type<select name="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                  </select></label
+                ><label
+                  >Amount<input
+                    name="amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    required /></label
+                ><label
+                  >Category<select name="category" required></select></label
+                ><label>Date<input name="date" type="date" required /></label
+                ><label
+                  >Description<input
+                    name="description"
+                    maxlength="100"
+                    placeholder="What was this for?" /></label
+                ><button type="submit" id="save">Add transaction</button
+                ><button type="button" class="secondary hidden" id="cancel">
+                  Cancel editing
+                </button>
+              </form>
+            </section>
+            <section class="panel">
+              <h2>Your profile</h2>
+              <p>Optional details, stored on this computer</p>
+              <form id="profile-form">
+                <label
+                  >Name<input
+                    name="name"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Your name" /></label
+                ><label
+                  >Age<input
+                    name="age"
+                    type="number"
+                    min="0"
+                    max="120"
+                    step="1"
+                    placeholder="Your age" /></label
+                ><label
+                  >Gender<input
+                    name="gender"
+                    maxlength="50"
+                    placeholder="Your gender (optional)" /></label
+                ><button class="secondary">Save profile</button>
+              </form>
+              <p id="profile-message" role="status"></p>
+            </section>
+            <section class="panel">
+              <h2>Monthly budget</h2>
+              <p>Set a spending target for this month</p>
+              <form id="budget-form">
+                <label
+                  >Budget amount<input
+                    id="budget-input"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    required /></label
+                ><button class="secondary">Save budget</button>
+              </form>
+            </section>
+            <section class="panel">
+              <h2>Categories</h2>
+              <p>Add categories that fit your life</p>
+              <form id="category-form">
+                <label
+                  >New category<input
+                    id="category-input"
+                    maxlength="40"
+                    placeholder="e.g. Education"
+                    required /></label
+                ><button class="secondary">Add category</button>
+              </form>
+              <div id="category-list" class="tags"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+      <footer>
+        Made for a clearer view of your money · Data stays on this computer
+      </footer>
+    </div>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
